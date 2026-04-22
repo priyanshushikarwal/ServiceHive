@@ -2,7 +2,7 @@
 
 A conversational AI agent for **AutoStream**, a SaaS video automation platform. Handles pricing queries (RAG), classifies user intent, and captures leads through a structured flow — orchestrated with **LangGraph**.
 
-## 🏗 Architecture
+##  Architecture
 
 ```
 autostream/
@@ -37,7 +37,7 @@ START → intent_node ─┬─ greeting      → response_node → END
                                             └─ all collected  → tool_node → response_node → END
 ```
 
-## 🚀 Local Setup
+##  Local Setup
 
 ### 1. Install dependencies
 
@@ -64,35 +64,9 @@ python3 -m uvicorn main:app --reload --port 8000
 
 Open http://localhost:8000
 
-## ☁️ Deployment
 
-### Backend → Render
 
-1. Push code to GitHub
-2. Go to https://render.com → New → Web Service
-3. Connect your GitHub repo
-4. Settings:
-   - **Root Directory**: `backend`
-   - **Build Command**: `pip install -r ../requirements.txt`
-   - **Start Command**: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-5. Add Environment Variable: `GROQ_API_KEY` = your key
-6. Deploy → Copy the URL (e.g. `https://autostream-api.onrender.com`)
-
-### Frontend → Vercel
-
-1. Go to https://vercel.com → New Project
-2. Connect your GitHub repo
-3. Settings:
-   - **Root Directory**: `frontend`
-   - **Framework Preset**: Other
-4. Deploy
-5. After deploy, update `frontend/config.js`:
-   ```js
-   const API_BASE_URL = "https://autostream-api.onrender.com";
-   ```
-6. Redeploy on Vercel
-
-## 🔌 API
+## 🔌API
 
 ### POST /chat
 
@@ -102,7 +76,7 @@ curl -X POST https://your-render-url.onrender.com/chat \
   -d '{"message": "What are your plans?", "session_id": "test-123"}'
 ```
 
-## 💬 Example Conversation
+## Example Conversation
 
 ```
 You: Hi
@@ -124,7 +98,7 @@ You: YouTube
 Agent: 🎉 You're all set!
 ```
 
-## 🧠 Features
+##  Features
 
 | Feature | Details |
 |---------|---------|
@@ -135,12 +109,10 @@ Agent: 🎉 You're all set!
 | LLM | Groq Llama 3.3 70B (free) |
 | Frontend | Dark-themed responsive chat UI |
 
-## 🏛 Architecture Explanation
+##  Architecture Explanation
 
 **Why LangGraph?**
-
-LangGraph was chosen over plain LangChain chains because the conversation flow requires **conditional branching** and **stateful multi-turn logic** — things that linear chains cannot handle cleanly. LangGraph models the agent as a **directed graph** where each node performs a single responsibility (intent classification, RAG retrieval, lead collection, tool execution, response generation) and edges define the routing logic. This makes the flow explicit, testable, and easy to extend — adding a new intent just means adding a node and an edge.
-
+I picked LangGraph over plain LangChain chains because the conversation flow needs **conditional branching** and **stateful multi-turn logic**, which linear chains can't handle well. LangGraph represents the agent as a **directed graph** in which each node has a specific job (like classifying intents, retrieving RAGs, collecting leads, executing tools, or generating responses) and the edges show how to route the information. This makes the flow clear, easy to test, and easy to add to. To add a new intent, all you have to do is add a node and an edge.
 **How State is Managed**
 
 State is defined as a `TypedDict` (`AgentState`) containing `messages`, `intent`, `lead_info`, `collecting_lead`, and `lead_captured`. Each graph node receives the full state and returns a **partial update** — LangGraph merges these updates automatically. Across API calls, the state is persisted in an **in-memory session store** (`sessions` dict in `main.py`), keyed by a `session_id` that the frontend generates per browser tab. This ensures conversation history, lead fields, and flow flags survive across 5–6+ turns without any data loss. The `messages` list grows with each turn, and the last 10 messages are passed as context to the LLM for continuity.
@@ -170,6 +142,4 @@ State is defined as a `TypedDict` (`AgentState`) containing `messages`, `intent`
 
 This approach requires **no changes to the core agent logic** — only a new webhook route and a Twilio/Meta API integration layer for message ingestion and delivery.
 
-## 📝 License
 
-MIT
