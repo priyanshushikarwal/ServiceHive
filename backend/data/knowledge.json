@@ -1,0 +1,79 @@
+{
+  "products": [
+    {
+      "name": "Basic Plan",
+      "price": "$29/month",
+      "annual_price": "$278/year (save 20%)",
+      "features": [
+        "10 videos per month",
+        "720p resolution",
+        "Basic analytics dashboard",
+        "Email support (business hours, 9 AM – 6 PM EST)",
+        "Single platform publishing"
+      ]
+    },
+    {
+      "name": "Pro Plan",
+      "price": "$79/month",
+      "annual_price": "$758/year (save 20%)",
+      "features": [
+        "Unlimited videos",
+        "4K resolution",
+        "AI-powered captions and subtitles",
+        "Advanced analytics dashboard with insights",
+        "24/7 priority support",
+        "Custom branding and watermarks",
+        "Multi-platform publishing (YouTube, Instagram, TikTok, etc.)",
+        "Scheduled publishing",
+        "Team collaboration (up to 5 members)"
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "topic": "Refund Policy",
+      "detail": "No refunds are issued after 7 days of purchase. Refund requests within 7 days are processed within 3–5 business days."
+    },
+    {
+      "topic": "Support",
+      "detail": "24/7 priority support is available exclusively for Pro plan subscribers. Basic plan users get email support during business hours (9 AM – 6 PM EST, Monday–Friday)."
+    },
+    {
+      "topic": "Free Trial",
+      "detail": "All plans include a 14-day free trial. No credit card required to start."
+    },
+    {
+      "topic": "Plan Changes",
+      "detail": "You can upgrade or downgrade your plan at any time. Changes take effect at the start of your next billing cycle."
+    },
+    {
+      "topic": "Annual Billing",
+      "detail": "Save 20% with annual billing on any plan. Switch between monthly and annual at any time."
+    },
+    {
+      "topic": "Data & Privacy",
+      "detail": "All uploaded content is encrypted at rest and in transit. We never share your data with third parties."
+    }
+  ],
+  "company": {
+    "name": "AutoStream",
+    "description": "AutoStream is a SaaS platform that helps content creators automate their video publishing workflow across multiple platforms including YouTube, Instagram, TikTok, and more.",
+    "tagline": "Automate your content. Amplify your reach.",
+    "website": "https://autostream.io",
+    "founded": "2024"
+  },
+  "faq": [
+    {
+      "question": "What platforms does AutoStream support?",
+      "answer": "AutoStream supports YouTube, Instagram, TikTok, Facebook, Twitter/X, and LinkedIn. More platforms are added regularly."
+    },
+    {
+      "question": "Can I cancel anytime?",
+      "answer": "Yes, you can cancel your subscription at any time. Your access continues until the end of your current billing period."
+    },
+    {
+      "question": "Is there a free trial?",
+      "answer": "Yes! All plans come with a 14-day free trial. No credit card required."
+    }
+  ]
+}

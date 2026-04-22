@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoStream — AI Assistant</title>
+    <meta name="description"
+        content="Chat with AutoStream's AI assistant to learn about plans, features, and get started.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <header id="app-header">
+            <div class="header-left">
+                <h1>AutoStream</h1>
+            </div>
+            <span class="header-tag">AI Assistant</span>
+        </header>
+
+        <main id="chat-area">
+            <div class="glow-bg"></div>
+            <div id="messages">
+                <div class="message bot animate-in">
+                    <div class="bubble bot-bubble">
+                        <p>Welcome to <strong>AutoStream</strong>. I'm your <em>AI assistant</em>.</p>
+                        <p>I can help you with pricing & plans, features, or getting you signed up. What would you like
+                            to know?</p>
+                    </div>
+                </div>
+            </div>
+            <div id="typing-indicator" class="message bot hidden">
+                <div class="bubble bot-bubble typing-bubble">
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                </div>
+            </div>
+        </main>
+
+        <footer id="input-area">
+            <div class="input-wrapper">
+                <input type="text" id="message-input" placeholder="Type your message…" autocomplete="off" autofocus>
+                <button id="send-btn" onclick="sendMessage()" aria-label="Send message">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13" />
+                        <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                    </svg>
+                </button>
+            </div>
+            <p class="input-hint">Powered by AutoStream AI · Press Enter to send</p>
+        </footer>
+    </div>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
