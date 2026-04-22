@@ -20,6 +20,8 @@
     --radius-lg: 20px;
     --radius-full: 9999px;
     --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
 }
 
 *,
@@ -30,7 +32,12 @@
     box-sizing: border-box;
 }
 
-html,
+html {
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-app);
+}
+
 body {
     height: 100%;
     overflow: hidden;
@@ -44,48 +51,56 @@ body {
 #app {
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    height: 100%;
+    height: 100dvh;
     max-width: 800px;
     margin: 0 auto;
     position: relative;
+    overflow: hidden;
 }
 
 #app-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px 28px;
+    padding: 16px 20px;
+    padding-top: calc(16px + var(--safe-top));
     background: var(--bg-header);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
     z-index: 10;
+    min-height: 56px;
 }
 
 .header-left h1 {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 700;
     letter-spacing: -0.5px;
     color: var(--text-primary);
 }
 
 .header-tag {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 500;
     color: var(--text-muted);
-    padding: 5px 14px;
+    padding: 4px 12px;
     border: 1px solid var(--border);
     border-radius: var(--radius-full);
     letter-spacing: 0.3px;
+    white-space: nowrap;
 }
 
 #chat-area {
     flex: 1;
     overflow-y: auto;
-    padding: 32px 24px 16px;
+    overflow-x: hidden;
+    padding: 20px 16px 12px;
     scroll-behavior: smooth;
     position: relative;
+    -webkit-overflow-scrolling: touch;
+    min-height: 0;
 }
 
 .glow-bg {
@@ -93,11 +108,11 @@ body {
     top: 40%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 600px;
-    height: 600px;
+    width: 400px;
+    height: 400px;
     background: radial-gradient(circle,
-            rgba(59, 130, 246, 0.12) 0%,
-            rgba(59, 130, 246, 0.04) 35%,
+            rgba(59, 130, 246, 0.1) 0%,
+            rgba(59, 130, 246, 0.03) 35%,
             transparent 70%);
     border-radius: 50%;
     pointer-events: none;
@@ -106,7 +121,7 @@ body {
 }
 
 #chat-area::-webkit-scrollbar {
-    width: 4px;
+    width: 3px;
 }
 
 #chat-area::-webkit-scrollbar-track {
@@ -118,21 +133,17 @@ body {
     border-radius: 2px;
 }
 
-#chat-area::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.1);
-}
-
 #messages {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     position: relative;
     z-index: 1;
 }
 
 .message {
     display: flex;
-    max-width: 80%;
+    max-width: 85%;
     animation: msg-in 0.4s ease-out both;
 }
 
@@ -145,12 +156,14 @@ body {
 }
 
 .bubble {
-    padding: 16px 20px;
-    line-height: 1.7;
-    font-size: 14.5px;
+    padding: 14px 16px;
+    line-height: 1.65;
+    font-size: 14px;
     font-weight: 400;
     letter-spacing: 0.01em;
     position: relative;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
 .bot-bubble {
@@ -165,7 +178,7 @@ body {
 }
 
 .bot-bubble p+p {
-    margin-top: 10px;
+    margin-top: 8px;
 }
 
 .bot-bubble strong {
@@ -177,7 +190,7 @@ body {
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
     color: var(--accent-light);
-    font-size: 15.5px;
+    font-size: 15px;
 }
 
 .user-bubble {
@@ -207,8 +220,8 @@ body {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 18px 24px;
-    min-width: 72px;
+    padding: 16px 22px;
+    min-width: 70px;
 }
 
 .typing-dot {
@@ -248,21 +261,24 @@ body {
 }
 
 #input-area {
-    padding: 16px 24px 22px;
-    background: rgba(0, 0, 0, 0.9);
+    padding: 12px 16px;
+    padding-bottom: calc(12px + var(--safe-bottom));
+    background: rgba(0, 0, 0, 0.95);
     backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-top: 1px solid var(--border);
     flex-shrink: 0;
+    z-index: 10;
 }
 
 .input-wrapper {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     background: var(--bg-input);
     border: 1px solid var(--border);
     border-radius: var(--radius-full);
-    padding: 5px 5px 5px 22px;
+    padding: 4px 4px 4px 16px;
     transition: border-color var(--transition), box-shadow var(--transition);
 }
 
@@ -274,14 +290,17 @@ body {
 
 #message-input {
     flex: 1;
+    min-width: 0;
     border: none;
     outline: none;
     background: transparent;
     color: var(--text-primary);
-    font-size: 14.5px;
+    font-size: 16px;
     font-family: inherit;
     font-weight: 400;
-    padding: 12px 0;
+    padding: 10px 0;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 #message-input::placeholder {
@@ -290,9 +309,9 @@ body {
 }
 
 #send-btn {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
     border-radius: 50%;
     border: none;
     cursor: pointer;
@@ -302,6 +321,7 @@ body {
     background: var(--accent);
     color: white;
     transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+    -webkit-tap-highlight-color: transparent;
 }
 
 #send-btn svg {
@@ -315,7 +335,7 @@ body {
 }
 
 #send-btn:active {
-    transform: scale(0.94);
+    transform: scale(0.92);
 }
 
 #send-btn:disabled {
@@ -326,9 +346,9 @@ body {
 
 .input-hint {
     text-align: center;
-    font-size: 11px;
+    font-size: 10px;
     color: var(--text-muted);
-    margin-top: 12px;
+    margin-top: 8px;
     letter-spacing: 0.3px;
     font-weight: 400;
 }
@@ -339,15 +359,22 @@ body {
     }
 
     #app-header {
-        padding: 16px 18px;
+        padding: 12px 14px;
+        padding-top: calc(12px + var(--safe-top));
+        min-height: 48px;
     }
 
     .header-left h1 {
-        font-size: 17px;
+        font-size: 16px;
+    }
+
+    .header-tag {
+        font-size: 10px;
+        padding: 3px 10px;
     }
 
     #chat-area {
-        padding: 20px 14px 10px;
+        padding: 14px 10px 8px;
     }
 
     .message {
@@ -355,16 +382,52 @@ body {
     }
 
     .bubble {
-        padding: 13px 16px;
+        padding: 12px 14px;
         font-size: 14px;
     }
 
     .glow-bg {
-        width: 350px;
-        height: 350px;
+        width: 300px;
+        height: 300px;
     }
 
     #input-area {
-        padding: 12px 14px 18px;
+        padding: 10px 10px;
+        padding-bottom: calc(10px + var(--safe-bottom));
+    }
+
+    .input-wrapper {
+        padding: 3px 3px 3px 14px;
+    }
+
+    #send-btn {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .input-hint {
+        margin-top: 6px;
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 380px) {
+    .header-left h1 {
+        font-size: 15px;
+    }
+
+    .header-tag {
+        font-size: 9px;
+        padding: 3px 8px;
+    }
+
+    .bubble {
+        padding: 10px 12px;
+        font-size: 13.5px;
+    }
+
+    #message-input {
+        font-size: 16px;
     }
 }

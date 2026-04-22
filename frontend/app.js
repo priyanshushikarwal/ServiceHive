@@ -106,3 +106,13 @@ window.addEventListener("load", () => {
     inputField.focus();
     scrollToBottom();
 });
+
+if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", () => {
+        scrollToBottom();
+    });
+}
+
+inputField.addEventListener("focus", () => {
+    setTimeout(scrollToBottom, 300);
+});
